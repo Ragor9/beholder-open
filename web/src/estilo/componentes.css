@@ -1,0 +1,65 @@
+
+/* Componentes do Guildboard. Todo valor vem de tokens.css. */
+
+.gb-superficie { background: var(--pergaminho); color: var(--tinta); font-family: var(--font-texto); }
+
+/* Selo de rank */
+.gb-selo { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: var(--raio-selo); font-family: var(--font-titulo); font-weight: 500; font-size: 15px; line-height: 1; }
+.gb-selo--sm { width: 24px; height: 24px; font-size: 12px; }
+.gb-selo--lg { width: 44px; height: 44px; font-size: 18px; }
+.gb-selo--S { background: var(--selo-s); color: var(--on-selo-s); }
+.gb-selo--A { background: var(--selo-a); color: var(--on-selo-a); }
+.gb-selo--B { background: var(--selo-b); color: var(--on-selo-b); }
+.gb-selo--C { background: var(--selo-c); color: var(--on-selo-c); }
+
+/* Botões */
+.gb-botao { display: inline-flex; align-items: center; gap: var(--espaco-2); padding: 7px 14px; border-radius: var(--raio-controle); font: 500 13px/18px var(--font-texto); cursor: pointer; border: 1px solid var(--linha-forte); background: transparent; color: var(--tinta); }
+.gb-botao:focus-visible { outline: 2px solid var(--tinta-2); outline-offset: 2px; }
+.gb-botao--primario { background: var(--botao); color: var(--on-botao); border-color: var(--botao); }
+.gb-botao--discreto { border-color: transparent; color: var(--tinta-2); text-decoration: underline; text-underline-offset: 3px; padding-inline: 4px; }
+
+/* Rótulo de seção */
+.gb-rotulo { font-family: var(--font-titulo); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.04em; color: var(--tinta-2); }
+
+/* Cartão da missão em curso */
+.gb-cartao { position: relative; background: var(--pergaminho-2); border: 1px solid var(--linha); border-radius: var(--raio-controle); padding: var(--espaco-4) 18px; }
+.gb-cartao__topo { display: flex; align-items: center; gap: var(--espaco-3); }
+.gb-cartao__titulo { font: 500 20px/28px var(--font-texto); color: var(--tinta); margin: 0; }
+.gb-cartao__contexto { font: 400 13px/18px var(--font-texto); color: var(--tinta-2); margin: 0; }
+.gb-cartao__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-top: 14px; }
+
+/* Nota pregada no quadro */
+.gb-quadro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-3); }
+.gb-nota { position: relative; background: var(--pergaminho-2); border: 1px solid var(--linha); border-radius: var(--raio-nota); padding: var(--espaco-3); font: 400 13px/18px var(--font-texto); color: var(--tinta); text-align: left; cursor: pointer; }
+.gb-nota::before { content: ""; position: absolute; top: -5px; left: 50%; width: 9px; height: 9px; border-radius: var(--raio-selo); background: var(--selo-s); transform: translateX(-50%); }
+.gb-nota:nth-child(3n+1) { transform: var(--giro-1); }
+.gb-nota:nth-child(3n+2) { transform: var(--giro-2); }
+.gb-nota:nth-child(3n) { transform: var(--giro-3); }
+.gb-nota__titulo { display: flex; align-items: center; gap: var(--espaco-2); font-weight: 500; }
+.gb-nota__contexto { margin-top: var(--espaco-1); font-size: 11px; line-height: 14px; color: var(--tinta-2); }
+
+/* Carimbo Cumprida */
+.gb-carimbo { display: inline-block; border: 2px solid var(--selo-s); color: var(--selo-s); padding: 4px 10px; border-radius: var(--raio-controle); font-family: var(--font-titulo); font-weight: 500; font-size: 14px; transform: rotate(-12deg); }
+
+/* Captura rápida */
+.gb-captura { width: 100%; box-sizing: border-box; background: var(--pergaminho-2); color: var(--tinta); border: 1px solid var(--linha-forte); border-radius: var(--raio-controle); padding: 9px 12px; font: 400 15px/22px var(--font-texto); }
+.gb-captura::placeholder { color: var(--tinta-3); }
+.gb-captura:focus-visible { outline: 2px solid var(--tinta-2); outline-offset: 2px; }
+
+/* Barra de madeira */
+.gb-barra { display: flex; align-items: center; gap: var(--espaco-2); background: var(--madeira); padding: var(--espaco-2) var(--espaco-4); }
+.gb-barra__marca { flex: 1; margin-left: var(--espaco-2); font-family: var(--font-titulo); font-weight: 500; font-size: 18px; line-height: 24px; color: var(--ouro); }
+.gb-barra__contador { font: 400 11px/14px var(--font-texto); color: var(--madeira-texto); }
+.gb-barra__icone { display: inline-flex; padding: 6px; color: var(--madeira-texto); background: none; border: 0; cursor: pointer; }
+.gb-barra__icone:focus-visible, .gb-brasao:focus-visible, .gb-nav__item:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+
+/* Brasão de guilda */
+.gb-brasao { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 40px; border-radius: var(--raio-controle) var(--raio-controle) var(--raio-brasao) var(--raio-brasao); border: 1.5px solid transparent; color: var(--madeira-texto); font-family: var(--font-titulo); font-weight: 500; font-size: 17px; text-decoration: none; }
+.gb-brasao--ativo { background: var(--ouro); color: var(--on-ouro); border-color: var(--pergaminho); }
+
+/* Navegação inferior */
+.gb-nav { display: flex; justify-content: space-around; background: var(--madeira); padding: var(--espaco-2) 0 6px; }
+.gb-nav__item { display: flex; flex-direction: column; align-items: center; gap: 2px; font: 400 11px/14px var(--font-texto); color: var(--madeira-texto); text-decoration: none; }
+.gb-nav__item--ativo { color: var(--ouro); }
+
+.gb-icone { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }

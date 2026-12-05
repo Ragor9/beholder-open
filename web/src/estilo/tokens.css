@@ -1,0 +1,68 @@
+/* Guildboard — generated from tokens.json */
+:root, [data-theme="dia"] {
+  --pergaminho: #faeeda;
+  --pergaminho-2: #fdf7ec;
+  --tinta: #412402;
+  --tinta-2: #854f0b;
+  --tinta-3: #9a5f10;
+  --madeira: #412402;
+  --madeira-texto: #d3d1c7;
+  --ouro: #fac775;
+  --on-ouro: #412402;
+  --linha: #ba75174d;
+  --linha-forte: #ba7517;
+  --botao: #412402;
+  --on-botao: #faeeda;
+  --selo-s: #a32d2d;
+  --on-selo-s: #fcebeb;
+  --selo-a: #854f0b;
+  --on-selo-a: #faeeda;
+  --selo-b: #185fa5;
+  --on-selo-b: #e6f1fb;
+  --selo-c: #5f5e5a;
+  --on-selo-c: #f1efe8;
+  --perigo: #a32d2d;
+}
+[data-theme="noite"] {
+  --pergaminho: #1c1712;
+  --pergaminho-2: #2a221a;
+  --tinta: #faeeda;
+  --tinta-2: #ef9f27;
+  --tinta-3: #b08a5a;
+  --madeira: #120d08;
+  --madeira-texto: #b4b2a9;
+  --ouro: #ef9f27;
+  --on-ouro: #1c1712;
+  --linha: #ef9f2733;
+  --linha-forte: #8a6a3f;
+  --botao: #ef9f27;
+  --on-botao: #1c1712;
+  --perigo: #f09595;
+}
+:root {
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --raio-nota: 4px;
+  --raio-controle: 6px;
+  --raio-brasao: 18px;
+  --raio-selo: 50%;
+  --giro-1: rotate(-1.2deg);
+  --giro-2: rotate(0.8deg);
+  --giro-3: rotate(-0.5deg);
+  --font-titulo: Cinzel, "Trajan Pro", Georgia, serif;
+  --font-texto: Geist, "Segoe UI", system-ui, sans-serif;
+  --font-numeros: "Geist Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+.marca { font-family: var(--font-titulo); font-size: 18px; line-height: 24px; font-weight: 500; }
+.rotulo { font-family: var(--font-titulo); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.04em; }
+.selo-letra { font-family: var(--font-titulo); font-size: 15px; line-height: 15px; font-weight: 500; }
+.missao-jornada { font-family: var(--font-texto); font-size: 26px; line-height: 34px; font-weight: 500; }
+.missao-destaque { font-family: var(--font-texto); font-size: 20px; line-height: 28px; font-weight: 500; }
+.corpo { font-family: var(--font-texto); font-size: 15px; line-height: 22px; font-weight: 400; }
+.apoio { font-family: var(--font-texto); font-size: 13px; line-height: 18px; font-weight: 400; }
+.mini { font-family: var(--font-texto); font-size: 11px; line-height: 14px; font-weight: 400; }
+.cronometro { font-family: var(--font-numeros); font-size: 44px; line-height: 48px; font-weight: 500; }

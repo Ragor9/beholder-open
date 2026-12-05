@@ -1,0 +1,1 @@
+ALTER TABLE "sessoes_agente" ADD COLUMN "modelo" text;

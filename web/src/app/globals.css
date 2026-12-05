@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+/* As cores, fontes e componentes vêm do design system "Guildboard" no Claude
+   (src/estilo/tokens.css e src/estilo/componentes.css são cópias dele: mude lá
+   primeiro e traga para cá). Aqui só ficam a ligação com as fontes do next/font
+   e o que é próprio do app. */
+
+:root {
+  --font-titulo: var(--font-cinzel), "Trajan Pro", Georgia, serif;
+  --font-texto: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
+  --font-numeros: var(--font-geist-mono), ui-monospace, "Cascadia Mono", monospace;
+  color-scheme: light;
+}
+[data-theme="noite"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-pergaminho: var(--pergaminho);
+  --color-pergaminho-2: var(--pergaminho-2);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-tinta-3: var(--tinta-3);
+  --color-madeira: var(--madeira);
+  --color-ouro: var(--ouro);
+  --color-linha: var(--linha);
+  --color-perigo: var(--perigo);
+  --font-sans: var(--font-texto);
+}
+
+html,
+body {
+  background: var(--pergaminho);
+  color: var(--tinta);
+  font-family: var(--font-texto);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tinta-2);
+  outline-offset: 2px;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* o carimbo "Cumprida" entra em escala, fica e some (900 ms) */
+@keyframes carimbo {
+  0% { opacity: 0; transform: rotate(-12deg) scale(1.8); }
+  35% { opacity: 1; transform: rotate(-12deg) scale(1); }
+  80% { opacity: 1; transform: rotate(-12deg) scale(1); }
+  100% { opacity: 0; transform: rotate(-12deg) scale(1); }
+}
+.gb-carimbo--animado { animation: carimbo 900ms ease-out forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-carimbo--animado { animation-duration: 1ms; }
+}
+
+/* notas do quadro como link; no celular, uma coluna */
+a.gb-nota { display: block; text-decoration: none; }
+@media (max-width: 640px) {
+  .gb-quadro { grid-template-columns: minmax(0, 1fr); }
+}
+
+.gb-botao:disabled { opacity: 0.6; cursor: progress; }
+
+/* markdown do Obsidian e do escriba */
+.gb-markdown { line-height: 1.6; overflow-wrap: anywhere; }
+.gb-markdown > :first-child { margin-top: 0; }
+.gb-markdown > :last-child { margin-bottom: 0; }
+.gb-markdown h1, .gb-markdown h2, .gb-markdown h3 { font-family: var(--font-titulo); font-weight: 500; color: var(--tinta); margin: 1.2em 0 0.4em; line-height: 1.3; }
+.gb-markdown h1 { font-size: 20px; } .gb-markdown h2 { font-size: 17px; } .gb-markdown h3, .gb-markdown h4 { font-size: 15px; }
+.gb-markdown p, .gb-markdown ul, .gb-markdown ol, .gb-markdown blockquote, .gb-markdown pre { margin: 0.6em 0; }
+.gb-markdown ul, .gb-markdown ol { padding-left: 1.4em; }
+.gb-markdown ul { list-style: disc; } .gb-markdown ol { list-style: decimal; }
+.gb-markdown a { color: var(--tinta-2); text-underline-offset: 3px; }
+.gb-markdown code { font-family: var(--font-numeros); font-size: 0.9em; background: var(--pergaminho); border: 1px solid var(--linha); border-radius: 4px; padding: 0 4px; }
+.gb-markdown pre { background: var(--pergaminho); border: 1px solid var(--linha); border-radius: var(--raio-controle); padding: 10px 12px; overflow-x: auto; }
+.gb-markdown pre code { border: 0; padding: 0; background: none; }
+.gb-markdown blockquote { border-left: 3px solid var(--linha-forte); padding-left: 12px; color: var(--tinta-2); }
+.gb-markdown table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; font-size: 13px; }
+.gb-markdown th, .gb-markdown td { border: 1px solid var(--linha); padding: 4px 8px; text-align: left; vertical-align: top; }
+.gb-markdown th { background: var(--pergaminho); font-weight: 500; }
+.gb-markdown hr { border: 0; border-top: 1px solid var(--linha); margin: 1em 0; }
+
+/* texto longo recolhido: aberto, o trecho some e fica só o texto inteiro */
+details[open] > summary.gb-trecho { display: none; }
+summary.gb-trecho::-webkit-details-marker { display: none; }
+a.gb-botao { text-decoration: none; }
+
+/* ---- Escriba como console (etapa 4): sempre escuro, na cor do espaço (--gb-matiz) ---- */
+.gb-terminal {
+  --t-fundo: oklch(0.09 0.02 var(--gb-matiz, 215));
+  --t-barra: oklch(0.12 0.025 var(--gb-matiz, 215));
+  --t-linha: oklch(0.22 0.03 var(--gb-matiz, 215));
+  --t-texto: oklch(0.92 0.015 var(--gb-matiz, 215));
+  --t-dim: oklch(0.66 0.03 var(--gb-matiz, 215));
+  --t-ouro: oklch(0.78 0.12 var(--gb-matiz, 215)); /* destaque do console (o nome ficou da paleta antiga) */
+  --t-verde: #8fc98a;
+  --t-vermelho: #e58a7c;
+  background: var(--t-fundo);
+  color: var(--t-texto);
+  border-top: 1px solid var(--t-linha);
+  font-family: var(--font-geist-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 0.35);
+}
+.gb-terminal__barra {
+  background: var(--t-barra);
+  border-bottom: 1px solid var(--t-linha);
+  min-height: 36px;
+}
+.gb-terminal__aba {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px 0 10px;
+  border-right: 1px solid var(--t-linha);
+  max-width: 220px;
+  color: var(--t-dim);
+}
+.gb-terminal__aba--ativa {
+  background: var(--t-fundo);
+  color: var(--t-texto);
+  box-shadow: inset 0 2px 0 var(--t-ouro);
+}
+.gb-terminal__aba-nome {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 8px 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gb-terminal__botao {
+  background: none;
+  border: 0;
+  color: var(--t-dim);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+}
+.gb-terminal__botao:hover:not(:disabled) {
+  color: var(--t-texto);
+}
+.gb-terminal__botao:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.gb-terminal__ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--t-ouro);
+  animation: gb-pulso 1.2s ease-in-out infinite;
+}
+@keyframes gb-pulso {
+  50% {
+    opacity: 0.35;
+  }
+}
+.gb-terminal__selo {
+  border: 1px solid var(--t-linha);
+  border-radius: 4px;
+  padding: 1px 8px;
+  color: var(--t-dim);
+  white-space: nowrap;
+  font-size: 12px;
+}
+.gb-terminal__selo--edicao {
+  border-color: #7a5a1e;
+  color: var(--t-ouro);
+}
+.gb-terminal__dim {
+  color: var(--t-dim);
+}
+.gb-terminal__prompt {
+  color: var(--t-ouro);
+}
+.gb-terminal__pedido {
+  color: var(--t-texto);
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+.gb-terminal__passo {
+  color: #c9b48d;
+  padding-left: 14px;
+  word-break: break-all;
+}
+.gb-terminal__resposta {
+  padding-left: 14px;
+  border-left: 2px solid var(--t-linha);
+}
+.gb-terminal__resposta .gb-markdown,
+.gb-terminal__resposta .gb-markdown * {
+  color: var(--t-texto);
+  font-family: inherit;
+}
+.gb-terminal__resposta .gb-markdown a {
+  color: var(--t-ouro);
+}
+.gb-terminal__resposta .gb-markdown code {
+  background: #2a2016;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+.gb-terminal__resposta .gb-markdown th,
+.gb-terminal__resposta .gb-markdown td {
+  border-color: var(--t-linha);
+}
+.gb-terminal__erro {
+  color: var(--t-vermelho);
+}
+.gb-terminal__sistema {
+  color: var(--t-dim);
+  white-space: pre-wrap;
+  font: inherit;
+}
+.gb-terminal__aprovacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-left: 14px;
+  padding: 6px 10px;
+  border: 1px solid #7a5a1e;
+  border-radius: 4px;
+  background: #2a1f10;
+  color: var(--t-ouro);
+  word-break: break-all;
+}
+.gb-terminal__aprovacao code {
+  color: var(--t-texto);
+}
+.gb-terminal__aprovacao--permitida {
+  border-color: #3f6b3c;
+  background: transparent;
+  color: var(--t-verde);
+}
+.gb-terminal__aprovacao--negada,
+.gb-terminal__aprovacao--expirada {
+  border-color: var(--t-linha);
+  background: transparent;
+  color: var(--t-dim);
+}
+.gb-terminal__permitir,
+.gb-terminal__negar,
+.gb-terminal__sugestao {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+.gb-terminal__permitir {
+  background: var(--t-ouro);
+  color: #241a0c;
+  border: 1px solid var(--t-ouro);
+  font-weight: 600;
+}
+.gb-terminal__negar {
+  background: transparent;
+  color: var(--t-vermelho);
+  border: 1px solid #6b3a32;
+}
+.gb-terminal__sugestao {
+  background: transparent;
+  color: var(--t-texto);
+  border: 1px solid var(--t-linha);
+}
+.gb-terminal__sugestao:hover {
+  border-color: var(--t-ouro);
+}
+.gb-terminal__entrada {
+  background: #110d08;
+  color: var(--t-texto);
+  border: 1px solid var(--t-linha);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font: inherit;
+  outline: none;
+}
+.gb-terminal__entrada:focus {
+  border-color: var(--t-ouro);
+}
+.gb-terminal__giro {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--t-linha);
+  border-top-color: var(--t-ouro);
+  border-radius: 50%;
+  animation: gb-giro 0.8s linear infinite;
+}
+@keyframes gb-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gb-terminal__ponto,
+  .gb-terminal__giro {
+    animation: none;
+  }
+}
+.gb-terminal__resposta .gb-markdown {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.gb-terminal__resposta .gb-markdown h1,
+.gb-terminal__resposta .gb-markdown h2,
+.gb-terminal__resposta .gb-markdown h3 {
+  font-size: 14px;
+  color: var(--t-ouro);
+}
+
+
+/* bolinhas de agente: Claude e Codex lado a lado; a ativa acende */
+.gb-terminal__agente {
+  width: 26px; height: 26px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--t-linha); background: transparent; color: var(--t-dim); cursor: pointer; opacity: 0.6;
+  transition: opacity 120ms, border-color 120ms, background 120ms;
+}
+.gb-terminal__agente:hover { opacity: 1; }
+.gb-terminal__agente:focus-visible { outline: 2px solid var(--t-ouro); outline-offset: 2px; }
+.gb-terminal__agente--ativo { opacity: 1; }
+.gb-terminal__agente--claude-code.gb-terminal__agente--ativo { color: #fff; background: #d97757; border-color: #d97757; }
+.gb-terminal__agente--codex.gb-terminal__agente--ativo { color: #111; background: #ececec; border-color: #ececec; }
+
+/* menu de nova aba (conversa ou terminal) */
+.gb-terminal__menu {
+  position: absolute; top: 40px; left: 12px; z-index: 5; min-width: 260px; display: flex; flex-direction: column; padding: 4px;
+  background: var(--t-fundo); border: 1px solid var(--t-linha); border-radius: 6px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+.gb-terminal__menu-item {
+  display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 0; border-radius: 4px; background: transparent;
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.gb-terminal__menu-item:hover, .gb-terminal__menu-item:focus-visible { background: rgb(255 255 255 / 0.06); outline: none; }
+.gb-terminal { position: fixed; }
+.gb-xterm .xterm { height: 100%; }
+.gb-xterm .xterm-viewport { background: transparent !important; }
+
+/* Etapa 8: console como uma página no computador; gaveta preservada no celular. */
+.gb-terminal--pagina { bottom: 0; height: min(72vh, 680px); }
+@media (min-width: 768px) {
+  .gb-terminal--pagina {
+    top: 44px;
+    bottom: 26px;
+    left: var(--gb-trilho-l, 0px);
+    right: 8px;
+    height: auto;
+    border: 0;
+    border-radius: var(--gb-r-cont, 8px);
+    overflow: hidden;
+    box-shadow: var(--gb-sombra-28);
+  }
+}

@@ -1,0 +1,77 @@
+# Guildboard em produção: nenhum serviço publica porta. A única entrada é o
+# túnel da Cloudflare (cloudflared), com o Cloudflare Access na frente.
+#
+# Rotas a criar no painel da Cloudflare (Zero Trust › Networks › Tunnels):
+#   seu-dominio.exemplo            → http://guildboard:3000
+#   seu-dominio.exemplo/escriba*   → http://escriba:7681
+# e um aplicativo do Access cobrindo seu-dominio.exemplo (os dois caminhos).
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: guildboard
+      POSTGRES_USER: guildboard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina no .env}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guildboard -d guildboard"]
+      interval: 10s
+      retries: 5
+
+  guildboard:
+    build: ../web
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://guildboard:${POSTGRES_PASSWORD}@postgres:5432/guildboard
+      MCP_TOKEN: ${MCP_TOKEN:?defina no .env}
+      GUILDBOARD_DADOS: /app/data   # código de instalação, pergaminhos, evidências
+      GUILDBOARD_URL: ${GUILDBOARD_URL:?defina no .env}   # links dos e-mails de recuperação
+      GUILDBOARD_SMTP_HOST: ${GUILDBOARD_SMTP_HOST:-}
+      GUILDBOARD_SMTP_PORTA: ${GUILDBOARD_SMTP_PORTA:-465}
+      GUILDBOARD_SMTP_USUARIO: ${GUILDBOARD_SMTP_USUARIO:-}
+      GUILDBOARD_SMTP_SENHA: ${GUILDBOARD_SMTP_SENHA:-}
+      GUILDBOARD_EMAIL_REMETENTE: ${GUILDBOARD_EMAIL_REMETENTE:-}
+      GLPI_URL: ${GLPI_URL:-}
+      GLPI_USER_TOKEN: ${GLPI_USER_TOKEN:-}
+      GLPI_CATEGORIA_ID: ${GLPI_CATEGORIA_ID:-}
+      GLPI_GRUPO_TECNICO_ID: ${GLPI_GRUPO_TECNICO_ID:-}
+      GLPI_GRUPOS_EXCLUIDOS: ${GLPI_GRUPOS_EXCLUIDOS:-}
+      GLPI_TERMOS_TRIAGEM: ${GLPI_TERMOS_TRIAGEM:-}
+      GUILDBOARD_CHAVE: ${GUILDBOARD_CHAVE:?defina no .env}
+      GUILDBOARD_VAPID_PUBLICA: ${GUILDBOARD_VAPID_PUBLICA:-}
+      GUILDBOARD_VAPID_PRIVADA: ${GUILDBOARD_VAPID_PRIVADA:-}
+      EVIDENCIAS_DIR: /app/data/evidencias
+    volumes:
+      - evidencias:/app/data/evidencias
+
+  escriba:
+    build: ../escriba
+    restart: unless-stopped
+    depends_on: [guildboard]
+    environment:
+      MCP_TOKEN: ${MCP_TOKEN}
+    volumes:
+      - escriba-home:/home/escriba        # login do Claude Code e configurações
+      - guildas:/guildas                  # clones dos repositórios
+      - ./ssh-escriba:/home/escriba/.ssh:ro  # chaves de deploy SOMENTE LEITURA
+
+  cloudflared:
+    # fixe uma versão (cloudflare/cloudflared:<AAAA.M.P>) depois do primeiro deploy
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?defina no .env}
+    depends_on: [guildboard, escriba]
+
+volumes:
+  postgres:
+  evidencias:
+  escriba-home:
+  guildas:

@@ -1,0 +1,69 @@
+/* Ponte da linguagem antiga para a Fluent da Guilda (redesign R1).
+   Dentro da moldura nova (.gb-casca), os tokens antigos passam a apontar para os novos: todas as telas
+   adotam a paleta, a fonte e os cantos novos sem ser reescritas. A R3 refaz cada tela com os componentes
+   ui-*; quando a última migrar, este arquivo e estilo/tokens.css/componentes.css saem. */
+
+.gb-casca {
+  --pergaminho: var(--gb-cartao);
+  --pergaminho-2: var(--gb-cartao-2);
+  --tinta: var(--gb-texto);
+  --tinta-2: var(--gb-texto-2);
+  --tinta-3: var(--gb-texto-3);
+  --madeira: var(--gb-camada-forte);
+  --madeira-texto: var(--gb-texto-2);
+  --ouro: var(--gb-destaque);
+  --on-ouro: var(--gb-destaque-texto);
+  --linha: var(--gb-borda);
+  --linha-forte: var(--gb-borda-forte);
+  --botao: var(--gb-destaque);
+  --on-botao: var(--gb-destaque-texto);
+  --perigo: var(--gb-perigo);
+  --sucesso: var(--gb-sucesso);
+  --selo-s: var(--gb-rank-s);
+  --selo-a: var(--gb-rank-a);
+  --selo-b: var(--gb-rank-b);
+  --selo-c: var(--gb-rank-c);
+  --on-selo-s: #fff; --on-selo-a: #fff; --on-selo-b: #fff; --on-selo-c: #fff;
+  --raio-controle: var(--gb-r-ctl);
+  --raio-nota: var(--gb-r-cont);
+  --giro-1: none; --giro-2: none; --giro-3: none;
+  --font-titulo: var(--gb-fonte-titulo);
+  --font-texto: var(--gb-fonte);
+  font-family: var(--gb-fonte);
+  color: var(--gb-texto);
+}
+[data-theme="noite"] .gb-casca { --on-selo-s: oklch(0.2 0.02 60); --on-selo-a: oklch(0.2 0.02 60); --on-selo-b: oklch(0.2 0.02 60); --on-selo-c: oklch(0.2 0.02 60); }
+
+/* componentes antigos com o acabamento novo */
+.gb-casca .corpo, .gb-casca .apoio, .gb-casca .mini, .gb-casca .gb-captura, .gb-casca .gb-botao { font-family: var(--gb-fonte); }
+.gb-casca .gb-rotulo { font: 600 12px/16px var(--gb-fonte); letter-spacing: 0; color: var(--gb-texto-3); }
+.gb-casca h1.gb-rotulo { font: var(--gb-subtitulo) var(--gb-fonte-titulo) !important; color: var(--gb-texto); }
+.gb-casca .gb-cartao { border: 0; border-radius: var(--gb-r-cont); background: var(--gb-cartao); box-shadow: var(--gb-sombra-2); }
+.gb-casca .gb-nota { border: 0; border-radius: var(--gb-r-cont); background: var(--gb-cartao); box-shadow: var(--gb-sombra-2); transform: none; }
+.gb-casca .gb-nota::before { display: none; }
+.gb-casca .gb-selo { border-radius: 6px; font-family: var(--gb-fonte); font-weight: 700; }
+.gb-casca .gb-carimbo { font-family: var(--gb-fonte); font-weight: 700; }
+.gb-casca .gb-botao {
+  height: var(--gb-ctl-alto); padding: 0 12px; border: 1px solid var(--gb-borda-ctl); background: var(--gb-cartao);
+  font-weight: 400; font-size: 14px; box-shadow: 0 1px 0 var(--gb-borda); transition: background var(--gb-rapido) var(--gb-curva);
+}
+.gb-casca .gb-botao:hover { background: var(--gb-cartao-2); }
+.gb-casca .gb-botao--primario { background: var(--gb-destaque); border-color: transparent; color: var(--gb-destaque-texto); font-weight: 600; }
+.gb-casca .gb-botao--primario:hover { background: var(--gb-destaque-hover); }
+.gb-casca .gb-botao--discreto { background: transparent; border-color: transparent; box-shadow: none; text-decoration: none; color: var(--gb-texto-2); }
+.gb-casca .gb-botao--discreto:hover { background: var(--gb-sutil); }
+.gb-casca .gb-captura { border: 1px solid var(--gb-borda-ctl); border-bottom-color: var(--gb-texto-3); background: var(--gb-cartao); font-size: 14px; padding: 6px 10px; }
+.gb-casca .gb-captura:focus, .gb-casca .gb-captura:focus-visible { outline: none; border-bottom: 2px solid var(--gb-destaque); }
+.gb-casca .gb-markdown h1, .gb-casca .gb-markdown h2, .gb-casca .gb-markdown h3 { font-family: var(--gb-fonte-titulo); font-weight: 600; }
+.gb-casca a { color: inherit; }
+
+/* celular: as barras antigas viram superfícies claras da linguagem nova */
+.gb-casca .gb-barra { background: var(--gb-camada-forte); backdrop-filter: var(--gb-desfoque); border-bottom: 1px solid var(--gb-borda); }
+.gb-casca .gb-barra__marca { font: 600 16px/20px var(--gb-fonte-titulo); color: var(--gb-texto); }
+.gb-casca .gb-nav { background: var(--gb-camada-forte); backdrop-filter: var(--gb-desfoque); border-top: 1px solid var(--gb-borda); }
+.gb-casca .gb-nav__item { color: var(--gb-texto-3); }
+.gb-casca .gb-nav__item--ativo { color: var(--gb-destaque-tinta); font-weight: 600; }
+
+/* celular: áreas além das 4 da barra, num painel acima dela */
+.gb-nav { position: sticky; }
+.gb-nav__mais { position: absolute; right: 8px; bottom: calc(100% + 6px); display: grid; grid-template-columns: repeat(2, minmax(110px, 1fr)); gap: 12px 16px; padding: 12px 14px; background: var(--gb-camada-forte); border: 1px solid var(--gb-borda); border-radius: 12px; backdrop-filter: var(--gb-desfoque); }

@@ -1,0 +1,141 @@
+/* Documento do relatório: independe do tema dia/noite do painel. */
+.rel-fundo {
+  background: #e9e7e2;
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  color: #222;
+  font-family: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
+}
+.rel-acoes {
+  max-width: 794px;
+  margin: 0 auto 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  color: #555;
+}
+.rel-acoes button {
+  background: #2f5d4a;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rel-folha {
+  max-width: 794px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 48px 56px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.rel-cabeca {
+  border-bottom: 3px solid #2f5d4a;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+.rel-orgao {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #666;
+}
+.rel-folha h1 {
+  margin: 6px 0 2px;
+  font-size: 24px;
+  line-height: 1.25;
+  color: #2f5d4a;
+}
+.rel-autor {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+}
+.rel-folha h2 {
+  margin: 26px 0 8px;
+  padding-bottom: 4px;
+  font-size: 16px;
+  color: #2f5d4a;
+  border-bottom: 1px solid #d5dbd8;
+  break-after: avoid;
+}
+.rel-folha h3 {
+  margin: 18px 0 6px;
+  font-size: 14px;
+  color: #2f5d4a;
+}
+.rel-folha p {
+  margin: 8px 0;
+}
+.rel-folha table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+  font-size: 13px;
+}
+.rel-folha th,
+.rel-folha td {
+  border: 1px solid #d5dbd8;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.rel-folha th {
+  background: #eef1ef;
+  font-weight: 600;
+}
+.rel-folha tr {
+  break-inside: avoid;
+}
+.rel-ok {
+  color: #2e7d32;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rel-andamento {
+  color: #a66a00;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rel-folha hr {
+  border: 0;
+  border-top: 1px solid #d5dbd8;
+  margin: 18px 0 8px;
+}
+.rel-folha a {
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .rel-folha {
+    padding: 24px 16px;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 16mm 14mm;
+}
+@media print {
+  .rel-fundo {
+    background: #fff;
+    padding: 0;
+  }
+  .rel-acoes {
+    display: none;
+  }
+  .rel-folha {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+}
+
+/* rascunho (D-40): aparece na tela e na impressão, para não sair entregue sem revisão */
+.rel-rascunho { margin: 8px 0 0; padding: 6px 10px; border: 1px dashed #b54708; color: #b54708; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }

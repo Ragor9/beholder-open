@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <rect width="96" height="96" rx="20" fill="#412402"/>
+  <path d="M30 20h36v8a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#fac775"/>
+  <path d="M22 34h52v28c0 12-12 20-26 24-14-4-26-12-26-24z" fill="#fac775"/>
+  <circle cx="48" cy="56" r="11" fill="#a32d2d"/>
+  <text x="48" y="61" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="middle" fill="#fcebeb">G</text>
+</svg>

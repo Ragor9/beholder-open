@@ -1,0 +1,25 @@
+# dependências e build
+node_modules/
+.next/
+dist/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# segredos
+infra/ssh-escriba/
+.env
+.env.*
+!.env.example
+secrets/
+.secrets/
+*.pem
+*.key
+
+# dados locais
+data/
+*.log
+
+# sistema
+.DS_Store
+Thumbs.db

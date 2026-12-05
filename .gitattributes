@@ -1,0 +1,4 @@
+# scripts que rodam em Linux (containers) precisam de LF
+*.sh text eol=lf
+*.conf text eol=lf
+Dockerfile text eol=lf

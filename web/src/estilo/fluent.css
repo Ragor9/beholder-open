@@ -1,0 +1,156 @@
+/* ============================================================================================
+   Guildboard · linguagem "Fluent da Guilda" (redesign, R0)
+
+   Tokens por PAPEL, não por cor: quem usa pede "texto secundário" ou "superfície de cartão",
+   nunca um marrom ou um laranja. Tudo nasce de três variáveis, como no tema do Linear:
+     --gb-matiz     matiz do espaço (petróleo no Trabalho, violeta no Pessoal) → destaque e tinta da Mica
+     tema           [data-theme="dia" | "noite"] (o mesmo atributo de hoje)
+     contraste      embutido nas escalas (texto 1/2/3 passam o APCA para corpo/rótulo/apoio)
+   Geometria do Windows 11: 8 px em contêineres e flyouts, 4 px em controles.
+   Tipografia: Segoe UI Variable (já instalada no Windows), Geist fora dele; Geist Mono nos dados.
+   Os tokens antigos (estilo/tokens.css) seguem vivos até as telas migrarem (R3).
+   ============================================================================================ */
+
+:root,
+[data-guilda] {
+  --gb-matiz: 68; /* âmbar */
+
+  /* tipografia — rampa do Windows 11 (px de tamanho / altura de linha) */
+  --gb-fonte: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", var(--font-geist-sans), system-ui, sans-serif;
+  --gb-fonte-titulo: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", var(--font-geist-sans), system-ui, sans-serif;
+  --gb-mono: var(--font-geist-mono), "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --gb-legenda: 12px/16px;   /* Caption */
+  --gb-corpo: 14px/20px;     /* Body */
+  --gb-forte: 600 14px/20px; /* Body Strong */
+  --gb-subtitulo: 600 20px/28px; /* Subtitle */
+  --gb-titulo: 600 28px/36px;    /* Title */
+
+  /* geometria e espaço (grade de 4 px) */
+  --gb-r-cont: 8px;
+  --gb-r-ctl: 4px;
+  --gb-r-pilula: 999px;
+  --gb-e1: 4px; --gb-e2: 8px; --gb-e3: 12px; --gb-e4: 16px; --gb-e5: 20px; --gb-e6: 24px; --gb-e8: 32px;
+  --gb-ctl-alto: 32px;   /* botão/campo padrão */
+  --gb-ctl-baixo: 24px;  /* compacto */
+
+  /* movimento (Fluent: rápido e com desaceleração) */
+  --gb-curva: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --gb-rapido: 120ms;
+  --gb-medio: 180ms;
+  --gb-lento: 280ms;
+
+  /* ---- tema claro ---- */
+  --gb-base: oklch(0.955 0.006 var(--gb-matiz));
+  --gb-mica:
+    radial-gradient(1100px 620px at 12% -12%, oklch(0.93 0.045 var(--gb-matiz) / 0.9), transparent 62%),
+    radial-gradient(900px 520px at 108% 118%, oklch(0.94 0.02 var(--gb-matiz) / 0.8), transparent 58%),
+    var(--gb-base);
+  --gb-camada: oklch(1 0 0 / 0.55);          /* layer: sobre a Mica (trilho, barras) */
+  --gb-camada-forte: oklch(1 0 0 / 0.8);
+  --gb-cartao: oklch(1 0 0);                  /* superfície de conteúdo */
+  --gb-cartao-2: oklch(0.985 0.003 var(--gb-matiz)); /* cabeçalho, linha em hover */
+  --gb-flyout: oklch(0.99 0.004 var(--gb-matiz) / 0.86); /* acrílico */
+  --gb-solido: oklch(0.985 0.003 var(--gb-matiz));        /* acrílico sem transparência */
+  --gb-texto: oklch(0.22 0.008 var(--gb-matiz));
+  --gb-texto-2: oklch(0.43 0.012 var(--gb-matiz));
+  --gb-texto-3: oklch(0.56 0.012 var(--gb-matiz));
+  --gb-texto-desligado: oklch(0.7 0.008 var(--gb-matiz));
+  --gb-borda: oklch(0 0 0 / 0.075);
+  --gb-borda-forte: oklch(0 0 0 / 0.15);
+  --gb-borda-ctl: oklch(0 0 0 / 0.11);       /* contorno de botão e campo */
+  --gb-sutil: oklch(0 0 0 / 0.04);            /* hover de item transparente */
+  --gb-sutil-2: oklch(0 0 0 / 0.07);          /* pressionado / selecionado */
+  --gb-destaque: oklch(0.6 0.15 var(--gb-matiz));
+  --gb-destaque-hover: oklch(0.56 0.15 var(--gb-matiz));
+  --gb-destaque-texto: oklch(0.99 0.01 var(--gb-matiz));
+  --gb-destaque-tinta: oklch(0.47 0.12 var(--gb-matiz)); /* destaque usado como texto */
+  --gb-destaque-suave: oklch(0.6 0.15 var(--gb-matiz) / 0.13);
+  --gb-foco: oklch(0.22 0.008 var(--gb-matiz));
+  --gb-perigo: oklch(0.55 0.2 27);
+  --gb-perigo-suave: oklch(0.55 0.2 27 / 0.1);
+  --gb-sucesso: oklch(0.55 0.13 150);
+  --gb-sucesso-suave: oklch(0.55 0.13 150 / 0.12);
+  --gb-aviso: oklch(0.66 0.15 75);
+  --gb-info: oklch(0.55 0.14 250);
+  --gb-rank-s: oklch(0.55 0.2 27);
+  --gb-rank-a: oklch(0.62 0.14 68);
+  --gb-rank-b: oklch(0.55 0.14 250);
+  --gb-rank-c: oklch(0.55 0.01 90);
+  --gb-sombra-2: 0 1px 2px oklch(0 0 0 / 0.06), 0 0 0 1px oklch(0 0 0 / 0.05);
+  --gb-sombra-8: 0 4px 10px oklch(0 0 0 / 0.08), 0 0 0 1px oklch(0 0 0 / 0.06);
+  --gb-sombra-28: 0 14px 32px oklch(0 0 0 / 0.16), 0 0 0 1px oklch(0 0 0 / 0.06);
+  --gb-desfoque: blur(30px) saturate(1.25);
+}
+
+[data-theme="noite"],
+[data-theme="noite"] [data-guilda] {
+  --gb-base: oklch(0.2 0.006 var(--gb-matiz));
+  --gb-mica:
+    radial-gradient(1100px 620px at 12% -12%, oklch(0.3 0.045 var(--gb-matiz) / 0.9), transparent 62%),
+    radial-gradient(900px 520px at 108% 118%, oklch(0.25 0.02 var(--gb-matiz) / 0.8), transparent 58%),
+    var(--gb-base);
+  --gb-camada: oklch(1 0 0 / 0.035);
+  --gb-camada-forte: oklch(1 0 0 / 0.06);
+  --gb-cartao: oklch(0.265 0.005 var(--gb-matiz));
+  --gb-cartao-2: oklch(0.245 0.005 var(--gb-matiz));
+  --gb-flyout: oklch(0.27 0.006 var(--gb-matiz) / 0.9);
+  --gb-solido: oklch(0.27 0.006 var(--gb-matiz));
+  --gb-texto: oklch(0.96 0.004 var(--gb-matiz));
+  --gb-texto-2: oklch(0.8 0.008 var(--gb-matiz));
+  --gb-texto-3: oklch(0.66 0.01 var(--gb-matiz));
+  --gb-texto-desligado: oklch(0.5 0.006 var(--gb-matiz));
+  --gb-borda: oklch(1 0 0 / 0.07);
+  --gb-borda-forte: oklch(1 0 0 / 0.14);
+  --gb-borda-ctl: oklch(1 0 0 / 0.1);
+  --gb-sutil: oklch(1 0 0 / 0.05);
+  --gb-sutil-2: oklch(1 0 0 / 0.085);
+  --gb-destaque: oklch(0.79 0.14 var(--gb-matiz));
+  --gb-destaque-hover: oklch(0.83 0.13 var(--gb-matiz));
+  --gb-destaque-texto: oklch(0.22 0.04 var(--gb-matiz));
+  --gb-destaque-tinta: oklch(0.84 0.12 var(--gb-matiz));
+  --gb-destaque-suave: oklch(0.79 0.14 var(--gb-matiz) / 0.15);
+  --gb-foco: oklch(0.97 0.004 var(--gb-matiz));
+  --gb-perigo: oklch(0.72 0.17 27);
+  --gb-perigo-suave: oklch(0.72 0.17 27 / 0.14);
+  --gb-sucesso: oklch(0.75 0.14 150);
+  --gb-sucesso-suave: oklch(0.75 0.14 150 / 0.14);
+  --gb-aviso: oklch(0.82 0.14 80);
+  --gb-info: oklch(0.75 0.12 250);
+  --gb-rank-s: oklch(0.7 0.18 27);
+  --gb-rank-a: oklch(0.78 0.14 68);
+  --gb-rank-b: oklch(0.72 0.12 250);
+  --gb-rank-c: oklch(0.7 0.01 90);
+  --gb-sombra-2: 0 1px 2px oklch(0 0 0 / 0.3), 0 0 0 1px oklch(1 0 0 / 0.05);
+  --gb-sombra-8: 0 4px 12px oklch(0 0 0 / 0.35), 0 0 0 1px oklch(1 0 0 / 0.06);
+  --gb-sombra-28: 0 16px 36px oklch(0 0 0 / 0.5), 0 0 0 1px oklch(1 0 0 / 0.07);
+}
+
+/* destaque de cada guilda: só a matiz muda. Os tokens acima também valem em [data-guilda], para
+   serem recalculados onde a guilda é marcada (custom property derivada não se recalcula sozinha). */
+[data-guilda="trabalho"] { --gb-matiz: 215; } /* azul-petróleo */
+[data-guilda="pessoal"] { --gb-matiz: 300; } /* violeta */
+
+/* Trabalho: fundo em degradê petróleo → azul-marinho → preto (no claro, só a sugestão
+   do degradê; preto não cabe num tema claro). Só o fundo muda: cartões e texto seguem os tokens. */
+[data-guilda="trabalho"] {
+  --gb-mica:
+    radial-gradient(1100px 620px at 10% -14%, oklch(0.9 0.05 215 / 0.9), transparent 62%),
+    linear-gradient(160deg, oklch(0.95 0.025 215) 0%, oklch(0.93 0.025 255) 55%, oklch(0.9 0.02 262) 100%);
+}
+[data-theme="noite"] [data-guilda="trabalho"] {
+  --gb-base: oklch(0.07 0.015 255);
+  --gb-mica:
+    radial-gradient(1000px 560px at 8% -16%, oklch(0.22 0.055 215 / 0.75), transparent 58%),
+    linear-gradient(160deg, oklch(0.15 0.045 215) 0%, oklch(0.1 0.045 258) 35%, oklch(0.05 0.01 260) 70%, oklch(0.02 0 0) 100%);
+  --gb-camada: oklch(1 0 0 / 0.025);
+  --gb-camada-forte: oklch(1 0 0 / 0.045);
+  --gb-cartao: oklch(0.14 0.016 240);
+  --gb-cartao-2: oklch(0.12 0.016 240);
+  --gb-flyout: oklch(0.15 0.02 240 / 0.94);
+  --gb-solido: oklch(0.15 0.02 240);
+}
+
+/* sem transparência: acrílico vira sólido (Windows: "efeitos de transparência" desligados) */
+@media (prefers-reduced-transparency: reduce) {
+  :root, [data-guilda] { --gb-flyout: var(--gb-solido); --gb-desfoque: none; }
+}

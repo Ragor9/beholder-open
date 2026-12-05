@@ -1,0 +1,129 @@
+/* Telas (R3 do redesign): estrutura comum, sem cartão dentro de cartão. Só tokens --gb-*. */
+
+.ui-tela { display: flex; flex-direction: column; gap: 20px; font: var(--gb-corpo) var(--gb-fonte); color: var(--gb-texto); container-type: inline-size; }
+.ui-tela__topo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ui-tela__topo > .ui-abas { flex: 1; min-width: 200px; }
+.ui-voltar { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; color: var(--gb-texto-2); font-size: 13px; text-decoration: none; padding: 2px 6px 2px 2px; border-radius: var(--gb-r-ctl); }
+.ui-voltar:hover { background: var(--gb-sutil); color: var(--gb-texto); }
+/* no quadro, o cabeçalho do quadro já diz onde se está */
+.gb-mesa__conteudo .ui-voltar { display: none; }
+
+/* grupo: título, ações à direita e conteúdo */
+.ui-grupo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ui-grupo__topo { display: flex; align-items: center; gap: 8px; min-height: 28px; flex-wrap: wrap; }
+.ui-grupo__topo > .ui-secao { margin-right: auto; display: inline-flex; align-items: center; gap: 6px; }
+.ui-grupo__nota { font: var(--gb-legenda) var(--gb-fonte); color: var(--gb-texto-3); }
+details.ui-grupo > summary { list-style: none; cursor: pointer; }
+details.ui-grupo > summary::-webkit-details-marker { display: none; }
+.ui-grupo__seta { transition: transform var(--gb-rapido) var(--gb-curva); color: var(--gb-texto-3); }
+details.ui-grupo[open] > summary .ui-grupo__seta { transform: rotate(90deg); }
+
+/* lista em caixa: uma borda só em volta, linhas separadas por fio */
+.ui-lista--caixa { border-radius: var(--gb-r-cont); box-shadow: inset 0 0 0 1px var(--gb-borda); background: var(--gb-cartao); overflow: hidden; }
+.ui-lista--caixa > .ui-linha { border-radius: 0; }
+.ui-linha__acoes { display: flex; align-items: center; gap: 4px; }
+.ui-linha--densa { min-height: 36px; padding-block: 5px; }
+.ui-linha__titulo a { color: inherit; text-decoration: none; }
+.ui-linha__titulo a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* abas e segmentos que são links (telas montadas no servidor) */
+a.ui-aba, a.ui-segmento { text-decoration: none; }
+a.ui-aba[aria-current="page"] { color: var(--gb-texto); font-weight: 600; }
+a.ui-aba[aria-current="page"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px; border-radius: 3px; background: var(--gb-destaque); }
+a.ui-segmento[aria-current="true"] { background: var(--gb-cartao); color: var(--gb-texto); font-weight: 600; box-shadow: var(--gb-sombra-2); }
+
+/* propriedades: rótulo à esquerda, valor à direita */
+.ui-props { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); gap: 6px 16px; margin: 0; align-items: baseline; }
+.ui-props dt { color: var(--gb-texto-3); font-size: 13px; }
+.ui-props dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+/* linha do tempo com trilho à esquerda */
+.ui-tempo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ui-tempo > li { position: relative; padding: 0 0 14px 20px; }
+.ui-tempo > li::before { content: ""; position: absolute; left: 3px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--gb-texto-3); z-index: 1; }
+.ui-tempo > li::after { content: ""; position: absolute; left: 6px; top: 12px; bottom: -6px; width: 1px; background: var(--gb-borda-forte); }
+.ui-tempo > li:last-child { padding-bottom: 0; }
+.ui-tempo > li:last-child::after { display: none; }
+.ui-tempo__quando { font: var(--gb-legenda) var(--gb-fonte); color: var(--gb-texto-3); }
+.ui-tempo__texto { margin: 2px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+
+/* aviso em linha e estado vazio */
+.ui-nota { display: flex; align-items: flex-start; gap: 8px; padding: 8px 12px; border-radius: var(--gb-r-ctl); background: var(--gb-sutil); color: var(--gb-texto-2); font-size: 13px; line-height: 18px; }
+.ui-nota--destaque { background: var(--gb-destaque-suave); color: var(--gb-texto); }
+.ui-nota--perigo { background: var(--gb-perigo-suave); color: var(--gb-perigo); }
+.ui-vazio { padding: 28px 16px; text-align: center; color: var(--gb-texto-3); font-size: 13px; }
+
+/* select e formulário em grade */
+select.ui-entrada { appearance: none; padding-right: 28px; background-image: linear-gradient(45deg, transparent 50%, var(--gb-texto-2) 50%), linear-gradient(135deg, var(--gb-texto-2) 50%, transparent 50%); background-position: calc(100% - 15px) 14px, calc(100% - 10px) 14px; background-size: 5px 5px; background-repeat: no-repeat; }
+.ui-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.ui-form__largo { grid-column: 1 / -1; }
+.ui-selo--g { width: 32px; height: 32px; border-radius: 8px; font-size: 15px; }
+.ui-miniaturas { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+.ui-miniaturas a { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--gb-r-ctl); background: var(--gb-sutil); box-shadow: inset 0 0 0 1px var(--gb-borda); }
+.ui-miniaturas img { width: 100%; height: 100%; object-fit: cover; }
+
+/* cabeçalho da ficha */
+.ui-ficha__topo { display: flex; gap: 14px; align-items: flex-start; }
+.ui-ficha__titulo { margin: 0; font: 600 20px/28px var(--gb-fonte-titulo); letter-spacing: -0.005em; overflow-wrap: anywhere; }
+.ui-ficha__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font: var(--gb-legenda) var(--gb-fonte); color: var(--gb-texto-3); }
+.ui-acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* quadro estreito: ações da linha descem */
+@container (max-width: 520px) {
+  .ui-form { grid-template-columns: minmax(0, 1fr); }
+  .ui-linha--com-acoes { grid-template-columns: auto minmax(0, 1fr); }
+  .ui-linha--com-acoes > .ui-linha__acoes { grid-column: 2; }
+}
+
+/* Task em grade (quadro/tela.tsx, GradeTasks, D-46): atendimento em cartões; listas por prioridade */
+.gb-grade-tasks { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: start; }
+.gb-grade-tasks__esquerda { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+@container (max-width: 900px) { .gb-grade-tasks { grid-template-columns: minmax(0, 1fr); } }
+.gb-grade-tasks__titulo { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.gb-grade-tasks__foco { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.gb-grade-tasks__vazio { margin: 0; padding: 12px; border: 1px dashed var(--gb-borda-forte); border-radius: var(--gb-r-cont); }
+.gb-grade-tasks__listas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: start; }
+.gb-prioridade { min-width: 0; }
+.gb-prioridade__ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--gb-rank-c); }
+.gb-prioridade--s .gb-prioridade__ponto { background: var(--gb-rank-s); }
+.gb-prioridade--a .gb-prioridade__ponto { background: var(--gb-rank-a); }
+.gb-prioridade--b .gb-prioridade__ponto { background: var(--gb-rank-b); }
+.gb-prioridade__lista { min-height: 48px; border-top: 3px solid var(--gb-rank-c); }
+.gb-prioridade--s .gb-prioridade__lista { border-top-color: var(--gb-rank-s); }
+.gb-prioridade--a .gb-prioridade__lista { border-top-color: var(--gb-rank-a); }
+.gb-prioridade--b .gb-prioridade__lista { border-top-color: var(--gb-rank-b); }
+.gb-prioridade__lista[data-sobre] { outline: 2px dashed var(--gb-destaque); outline-offset: 2px; }
+.gb-prioridade__lista > * + * > .gb-task--linha { box-shadow: 0 -1px 0 var(--gb-borda); }
+.gb-prioridade__vazia { margin: 0; padding: 10px; }
+.gb-task { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.gb-task--cartao { flex-direction: column; align-items: stretch; gap: 6px; padding: 12px; border-left: 3px solid var(--gb-rank-c); }
+.gb-task--cartao.gb-task--s { border-left-color: var(--gb-rank-s); }
+.gb-task--cartao.gb-task--a { border-left-color: var(--gb-rank-a); }
+.gb-task--cartao.gb-task--b { border-left-color: var(--gb-rank-b); }
+.gb-task--cartao .gb-task__titulo { font: 600 15px/21px var(--gb-fonte-titulo); flex: 1; min-width: 0; }
+.gb-task__linha1 { display: flex; align-items: flex-start; gap: 8px; }
+.gb-task__linha2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.gb-task--linha { padding: 8px 10px; }
+.gb-task--linha:hover { background: var(--gb-sutil); }
+.gb-task--espera .gb-task__titulo { color: var(--gb-texto-2); }
+.gb-task__corpo { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.gb-task__titulo { color: var(--gb-texto); overflow-wrap: anywhere; }
+.gb-task__parada { color: var(--gb-aviso); font-weight: 600; }
+.gb-task__acoes { opacity: 0; transition: opacity var(--gb-rapido) var(--gb-curva); }
+.gb-task:hover .gb-task__acoes, .gb-task:focus-within .gb-task__acoes { opacity: 1; }
+@media (hover: none) { .gb-task__acoes { opacity: 1; } }
+
+/* Acompanhamento da task (missao/[id]/acompanhamento.tsx, D-47): mensagens com autor, data e hora */
+.gb-acomp { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.gb-acomp__item { display: flex; gap: 10px; align-items: flex-start; }
+.gb-acomp__avatar { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--gb-fonte); background: var(--gb-destaque-suave); color: var(--gb-destaque-texto, var(--gb-texto)); }
+.gb-acomp__item--claude .gb-acomp__avatar, .gb-acomp__item--codex .gb-acomp__avatar { background: var(--gb-sutil); color: var(--gb-texto-2); }
+.gb-acomp__balao { flex: 1; min-width: 0; padding: 8px 12px; border-radius: var(--gb-r-cont); background: var(--gb-camada); box-shadow: inset 0 0 0 1px var(--gb-borda); }
+.gb-acomp__topo { display: flex; align-items: center; gap: 8px; }
+.gb-acomp__topo strong { font: var(--gb-forte) var(--gb-fonte); }
+.gb-acomp__apagar { margin-left: auto; opacity: 0; }
+.gb-acomp__item:hover .gb-acomp__apagar, .gb-acomp__apagar:focus-visible { opacity: 1; }
+@media (hover: none) { .gb-acomp__apagar { opacity: 1; } }
+.gb-acomp__texto { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gb-acomp__novo { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.gb-acomp__acoes { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
