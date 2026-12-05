@@ -76,3 +76,7 @@ que se arrastam, dividem e agrupam em abas, em vários escritórios; a organiza�
 
 O console do escriba pode ser recolhido pelo botão **Minimizar (−)**. Para voltar à mesma sessão,
 clique em **Escriba** no canto inferior direito. O terminal continua rodando enquanto está minimizado.
+
+## Licença
+
+[MIT](LICENSE).
